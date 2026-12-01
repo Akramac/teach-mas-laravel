@@ -202,7 +202,11 @@ class StudentController extends Controller
         $data['listreponsesExam'] = ResponseExam::where('student_id', $idStudent)
             ->distinct()
             ->orderBy('created_at', 'desc')
-            ->get();
+            ->orderBy('id', 'desc')
+            ->get()
+            ->unique('exam_id')
+            ->values()
+            ;
 
         // Get exams based on the teacher filter
         if ($idTeacher != '' && $idTeacher != 'all') {
@@ -480,7 +484,7 @@ class StudentController extends Controller
         );
 
         Session::flash('success', 'You have registered your exam successfully!');
-        //return redirect()->route('studentExam');
+       return redirect()->route('student.studentListExam');
     }
 
     public function isAllowed($data)

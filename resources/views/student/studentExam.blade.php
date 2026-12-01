@@ -633,7 +633,7 @@
                             Finish!
                             <div class="step-actions">
                                 <a class="waves-effect waves-dark btn blue" type="button" id="submit-form-shown" >SUBMIT</a>
-                                <button class="waves-effect waves-dark btn blue" id="submit-form" type="submit" style="">SUBMIT Reeel</button>
+                                <button class="waves-effect waves-dark btn blue" id="submit-form" type="submit" style="display:none;">SUBMIT Reeel</button>
                             </div>
                         </div>
                     </li>
@@ -1512,6 +1512,11 @@
         $canvas.mouseup();
         saveCanvas();
     });
+
+    $("#submit-form-shown").on("click", function (e) {
+        e.preventDefault();
+        $("#submit-form").trigger("click");
+  });
 </script>
 <script>
     tinymce.init({

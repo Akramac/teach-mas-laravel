@@ -85,6 +85,25 @@
             $('.toast').addClass('hide')
         }, 8000);
     })
+
+    $(document).on('mousedown', function (e) {
+        // 1 = left mouse button
+        if (e.which !== 1) {
+            return;
+        }
+
+        const $wrapper = $('.login-wrapper');
+        if (!$wrapper.length) {
+            return;
+        }
+
+        // Keep open if clicking inside the menu or on its toggle/open button
+        if ($(e.target).closest('.login-wrapper').length || $(e.target).closest('.login-toggle').length) {
+            return;
+        }
+
+        $wrapper.removeClass('open');
+    });
     $(document).on('click', '#toast-container .close', function(e) {
         $('.toast').removeClass('show')
         $('.toast').addClass('hide')
