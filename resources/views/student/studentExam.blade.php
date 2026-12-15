@@ -231,9 +231,9 @@
                             </div>
 
                             <p id="src-draw-me" hidden>{{$question->data_file}}</p>
-                            <canvas width="600" height="400" id="draw-me"></canvas>
-                            <canvas width="600" height="400" id="draw-new"></canvas>
-                            <div class="controls">
+                            <canvas width="600" height="400" id="draw-me" hidden></canvas>
+                            <canvas width="600" height="400" id="draw-new" hidden></canvas>
+                            <div class="controls" hidden>
                                 <ul>
                                     <li class="red selected"></li>
                                     <li class="blue"></li>
@@ -351,9 +351,9 @@
 
                             </div>
                             <p id="src-draw-me" hidden>{{$question->data_file}}</p>
-                            <canvas width="600" height="400" id="draw-me"></canvas>
-                            <canvas width="600" height="400" id="draw-new"></canvas>
-                            <div class="controls">
+                            <canvas width="600" height="400" id="draw-me" hidden></canvas>
+                            <canvas width="600" height="400" id="draw-new" hidden></canvas>
+                            <div class="controls" hidden>
                                 <ul>
                                     <li class="red selected"></li>
                                     <li class="blue"></li>
@@ -715,7 +715,6 @@
         if($durationExam=='00:00:00'){  ?>
         var timer0 = $('.step').first().find('.countdown2').attr('alt');
         timerArray.push(timer0);
-        console.log('index= ,'+currentSteps['active']['index'])
         var interval = setInterval(function() {
 
 
@@ -751,7 +750,6 @@
         function myFunction() {
             console.log('inside stepopen')
             var currentSteps = stepperInstace.getSteps();
-            console.log('index= ,'+currentSteps['active']['index'])
             if(currentSteps['active']['index']>-2){
                 timerArray.push(currentSteps['active']['step'].querySelector('.countdown2').getAttribute('alt'));
 
@@ -762,15 +760,11 @@
 
 
                     orderTimer=currentSteps['active']['index'];
-                    console.log('order: ',orderTimer)
-                    console.log('timerArray=',timerArray)
                     timer2=timerArray[orderTimer]
-                    console.log('timer2'+timer2)
                     for (var i = 1; i < 99999; i++){
                         window.clearInterval(i);
                     }
                     var interval2 = setInterval(function() {
-                        console.log('io',timer2)
                         var timer = timer2.split(':');
                         //by parsing integer, I avoid all extra string processing
                         var minutes = parseInt(timer[1], 10);
@@ -798,7 +792,6 @@
                     }, 1000);
 
                     intervalArray.push(interval2);
-                    console.log('push int',intervalArray)
 
                 }
 
@@ -873,7 +866,6 @@
 
 
                 uploadScreenToServer(blob)
-                console.log(url);
 
 
                 //let a = document.createElement('a')
@@ -922,7 +914,6 @@
         });
         $('.sortlist').each(function (){
             idSort=$(this).attr('id');
-            console.log(idSort)
             slist(document.getElementById(idSort));
         });
 
@@ -979,7 +970,6 @@
         })
         /*$('.sortlistOrder').each(function (){
             id=$(this).attr('id');
-            console.log(id);
             htmlShuffle(id);
         });
 
@@ -1069,12 +1059,10 @@
             var i;
             var num=[];
             var word=[];
-            console.log('lenght',words.length)
             for (i = 1; i < words.length; i++) {
                 if($.trim(words[i])!=''){
                     num.push(i);
                     word.push(words[i]);
-                    console.log('ww',words[i])
                     if (words[0].indexOf(".")) {
 
                         words[i] = textWrapper(words[i], [1, 0],'1');
@@ -1089,7 +1077,6 @@
                 textWrapper(words[item], [1, 0],'1');
             }
 
-            console.log('last=',words[words.length-1])
             return words.join("");
         }
 
@@ -1106,7 +1093,6 @@
             return obj.droppable({
                 drop: function(e, ui) {
                     var txt = ui.draggable.text();
-                    console.log("makedrop",txt)
                     var newSpan = textWrapper(txt, [1, 0],'2');
                     $(this).after(newSpan);
                     makeBtn($(this).next("span.w"));
@@ -1394,7 +1380,6 @@
 
             $(this).parent().find('.input-text-with-words-span').val($(this).text().replace(/\s\s+/g, ' '))
         })
-        //console.log($('.text-to-fill-span').parent().find('input-text-with-words-span'));
 
     }
 
@@ -1447,15 +1432,13 @@
         //el.href = imageURI;
         //$("body").append(image);
         /*var file = dataURLtoFile(image.src, 'canvas.png');
-        console.log(file);
         $('#file-uploaded-multi-1').attr('src', image.src);
         $('#file-uploaded-multi-1').prop('files', file);*/
         // Convert the data URL to a Blob object
         /*var blob = dataURLToBlob(imageURI);
-        console.log(blob)/!*
+        /!*
         // Create a file object from the Blob
         var file = new File([blob], "myimage.png", { type: "image/png" });
-         console.log(file)
         // Set the value of the file input field to the file object*!/
 
 
@@ -1475,7 +1458,6 @@
              var fileInput = document.getElementById("file-uploaded-multi-1");
              fileInput.addEventListener("change", function(event) {
                  var file = event.target.files[0];
-                 console.log("Selected file: " + file.name);
              });*/
 
 

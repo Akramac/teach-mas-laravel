@@ -874,7 +874,7 @@ Common
                 },
                 success: function(data){
                     console.log(data);
-                    window.location.href="{{url('teacher/result/exam-by-teacher')}}/"+'{{$teacher->id}}/{{$exam->id}}'
+                    window.location.href="{{url('teacher/result/exam-by-teacher')}}/"+arrayStudentToAffect[0]+'/{{$exam->id}}'
 
                 },
             })

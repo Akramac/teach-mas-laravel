@@ -723,7 +723,7 @@ Common
                                             <?php if($question->option_5==''){ ?>
                                             <a class="btn-floating btn-small waves-effect waves-light red add-option-btn" > <i class="fa fa-plus"></i></a>
                                             <?php } ?>
-                                            <input type="text"  value="{{$countSteps}}<?php echo $question->option_5 ; ?>" <?php if($question->option_5==''){ ?> style="display: none;" <?php } ?> class="form-control options-list"  value="{{$question->option_5}}" name="option-multi-5-{{$countMultiQuest}}">
+                                            <input type="text" <?php if($question->option_5==''){ ?> style="display: none;" <?php } ?> class="form-control options-list"  value="{{$question->option_5}}" name="option-multi-5-{{$countMultiQuest}}">
                                             <input type="text" style="display: none;" class="form-control correct-options-list" value="{{$question->correct_option_5}}"  name="correct-option-multi-5-{{$countMultiQuest}}">
                                         </div>
                                         <div class="col-md-6" >
@@ -732,7 +732,7 @@ Common
                                             <?php if($question->option_6==''){ ?>
                                             <a class="btn-floating btn-small waves-effect waves-light red add-option-btn" > <i class="fa fa-plus"></i></a>
                                             <?php } ?>
-                                            <input type="text"   value="{{$countSteps}}<?php echo $question->option_6 ; ?>"  <?php if($question->option_5==''){ ?> style="display: none;" <?php } ?> class="form-control options-list"  value="{{$question->option_6}}" name="option-multi-6-{{$countMultiQuest}}">
+                                            <input type="text" <?php if($question->option_5==''){ ?> style="display: none;" <?php } ?> class="form-control options-list"  value="{{$question->option_6}}" name="option-multi-6-{{$countMultiQuest}}">
                                             <input type="text" style="display: none;" class="form-control correct-options-list" value="{{$question->correct_option_6}}"  name="correct-option-multi-6-{{$countMultiQuest}}">
                                         </div>
                                     </div>

@@ -1080,8 +1080,6 @@ Common
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-            console.log({
-                'idResponseExam':{{$idResponsesExam}}})
             $.ajax({
                 type: "POST",
                 url: "{{url('teacher/show-notes-to-student')}}",

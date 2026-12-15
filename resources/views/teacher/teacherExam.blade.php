@@ -2174,7 +2174,6 @@ Common
 
             $(this).parent().find('.input-text-with-words-span').val($(this).text())
         })
-        //console.log($('.text-to-fill-span').parent().find('input-text-with-words-span'));
 
 
     }
@@ -2287,7 +2286,6 @@ Common
              var fileInput = document.getElementById("file-uploaded-multi-1");
              fileInput.addEventListener("change", function(event) {
                  var file = event.target.files[0];
-                 console.log("Selected file: " + file.name);
              });*/
 
 

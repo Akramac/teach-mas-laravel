@@ -47,7 +47,6 @@
                     @else
                         <a href="{{ route('student.studentListExam') }}" class="nav-link">Exams</a>
                     @endif
-                    <a href="#" class="nav-link">Corrections</a>
                 </div>
 
                 <!-- Right: Auth Actions Pill -->

@@ -527,7 +527,7 @@ class TeacherController extends Controller
         $arrayStudents = $request->input('array_students');
         $idExam = $request->input('exam_id');
         $noteFinale = 0;
-
+        
         foreach ($arrayStudents as $idStudent) {
             $data = [
                 'student_id' => $idStudent,
@@ -876,9 +876,9 @@ class TeacherController extends Controller
         $examVideos = ResponseExam::where('exam_id', $idExam)
             ->where('student_id', $idStudent)
             ->orderBy('created_at', 'desc')
-            ->distinct()
             ->first();
 
+            
         $data['linkScreenVideo'] = '';
         $data['linkCameraVideo'] = '';
         $data['idResponsesExam'] = '';
@@ -1164,7 +1164,7 @@ class TeacherController extends Controller
                         $request->input('option-tawsil-3-' . $i),
                         $request->input('link-option-tawsil-3-' . $i),
                         $request->input('option-tawsil-4-' . $i),
-                        $request->input('ink-option-tawsil-4-' . $i),
+                        $request->input('link-option-tawsil-4-' . $i),
                         $request->input('option-tawsil-5-' . $i),
                         $request->input('link-option-tawsil-5-' . $i),
                         $request->input('option-tawsil-6-' . $i),
@@ -1188,7 +1188,7 @@ class TeacherController extends Controller
                         $request->input('option-tawsil-3-' . $i),
                         $request->input('link-option-tawsil-3-' . $i),
                         $request->input('option-tawsil-4-' . $i),
-                        $request->input('ink-option-tawsil-4-' . $i),
+                        $request->input('link-option-tawsil-4-' . $i),
                         $request->input('option-tawsil-5-' . $i),
                         $request->input('link-option-tawsil-5-' . $i),
                         $request->input('option-tawsil-6-' . $i),
