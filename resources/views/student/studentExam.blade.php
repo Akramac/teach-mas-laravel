@@ -447,9 +447,9 @@
 
                             </div>
 <p id="src-draw-me" hidden>{{$question->data_file}}</p>
-                            <canvas width="600" height="400" id="draw-me"></canvas>
-                            <canvas width="600" height="400" id="draw-new"></canvas>
-                            <div class="controls">
+                            <canvas width="600" height="400" id="draw-me" hidden></canvas>
+                            <canvas width="600" height="400" id="draw-new" hidden></canvas>
+                            <div class="controls" hidden>
                                 <ul>
                                     <li class="red selected"></li>
                                     <li class="blue"></li>

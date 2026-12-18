@@ -643,6 +643,14 @@ Common
                                     <td>{{$mutli->created_at}}</td>
                                 </tr>
                                 <?php } ?>
+                                <?php foreach($respones_long_quest as $longText) { ?>
+                                <tr>
+                                    <td>Makal</td>
+                                    <td>{{$longText->note_by_teacher}}</td>
+                                    <?php $total+=$longText->note_by_teacher;?>
+                                    <td>{{$longText->created_at}}</td>
+                                </tr>
+                                <?php } ?>
                                 <?php foreach($respones_tawsil_quest as $tawsil) { ?>
                                 <tr>
                                     <td>Tawsil</td>
